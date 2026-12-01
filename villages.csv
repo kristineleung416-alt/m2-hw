@@ -1,0 +1,21 @@
+﻿village,lat_gcj02_approx,lon_gcj02_approx,coord_confidence,note,person_count,top_terms,collocates,vos_url,kwic,location_note
+下嶺皮村,22.274829,113.939929,LOW-村落近似（村落點，非住家座標）,東涌炮台一帶；村落層級近似位置,7,"大王爺 7.0/千
+原居民 2.6/千
+侯王廟
+木箱
+拜祭","侯王* ↔ 木箱(10)、村口、座鎮
+原居民 ↔ 非原居民",https://app.vosviewer.com/?json=https%3A%2F%2Fwbapp-cfffwxfczywin0z5ziswpo.apps.workbuddy.host%2Fnetwork.json%3Fsharecode%3D5XRG3RCZD6,,東涌炮台一帶；村落層級近似位置
+上嶺皮村,22.275276,113.941995,LOW-村落近似（村落點，非住家座標）,東涌炮台北側；村落層級近似位置,7,"宗教＋家庭/過繼平均分布
+過繼、侯王廟、神位、兒子、結婚、祖先","過繼 ↔ 兒子／兄弟／同姓／改姓
+神位 ↔ 家中",https://app.vosviewer.com/?json=https%3A%2F%2Fwbapp-cfffwxfczywin0z5ziswpo.apps.workbuddy.host%2Fnetwork.json%3Fsharecode%3D5XRG3RCZD6,,東涌炮台北側；村落層級近似位置
+石榴埔村,22.270549,113.935554,LOW-村落近似（村落點，非住家座標）,東涌內陸村落；村落層級近似位置,8,"遷移／家族
+侯王爺、兒子、羅錦輝、伯公、政府、初一","政府 ↔ 土地／建屋／津貼
+共現次數低（語料短）",https://app.vosviewer.com/?json=https%3A%2F%2Fwbapp-cfffwxfczywin0z5ziswpo.apps.workbuddy.host%2Fnetwork.json%3Fsharecode%3D5XRG3RCZD6,,東涌內陸村落；村落層級近似位置
+莫家村,22.270993,113.934847,LOW-村落近似（村落點，非住家座標）,東涌村落；村落層級近似位置,4,"分家 5.2/千
+村長 4.7/千
+祭祖 2.8/千
+財產 2.1/千","分家 ↔ 兄弟／村長／房子
+財產 ↔ 土地／房屋／分家／過繼",https://app.vosviewer.com/?json=https%3A%2F%2Fwbapp-cfffwxfczywin0z5ziswpo.apps.workbuddy.host%2Fnetwork.json%3Fsharecode%3D5XRG3RCZD6,,東涌村落；村落層級近似位置
+黃家圍,22.274004,113.939231,LOW-村落近似（村落點，非住家座標）,東涌道一帶；村落層級近似位置（D04 補入）,,"神位 12.3/千（全五村最高）
+侯王廟、拜祭、祠堂、東涌道、龍井頭","神位 ↔ 東涌道／面向／龍井頭／正門
+侯王* ↔ 聖杯／還神",https://app.vosviewer.com/?json=https%3A%2F%2Fwbapp-cfffwxfczywin0z5ziswpo.apps.workbuddy.host%2Fnetwork.json%3Fsharecode%3D5XRG3RCZD6,,東涌道一帶；村落層級近似位置（D04 補入）

@@ -1,0 +1,133 @@
+<!DOCTYPE qgis PUBLIC 'http://mrcc.com/qgis.dtd' 'SYSTEM'>
+<qgis version="3.40.0" projectname="Tung Chung Field Notes Map" saveUser="kristine">
+  <title>Tung Chung Field Notes Map</title>
+  <projectCrs>
+    <spatialrefsys>
+      <wkt>GEOGCS["WGS 84",DATUM["WGS_1984",SPHEROID["WGS 84",6378137,298.257223563,AUTHORITY["EPSG","7030"]],AUTHORITY["EPSG","6326"]],PRIMEM["Greenwich",0,AUTHORITY["EPSG","8901"]],UNIT["degree",0.0174532925199433,AUTHORITY["EPSG","9122"]],AUTHORITY["EPSG","4326"]]</wkt>
+      <proj4>+proj=longlat +datum=WGS84 +no_defs</proj4>
+      <srsid>3452</srsid>
+      <srid>4326</srid>
+      <authid>EPSG:4326</authid>
+      <description>WGS 84</description>
+    </spatialrefsys>
+  </projectCrs>
+  <layer-tree-canvas>
+      <layer-tree-group name="Tung Chung Field Notes" expanded="1" checked="Qt::Checked">
+        <layer-tree-layer id="villages_20261201" name="villages" source="/Users/kristine/Desktop/anth3323 m2 hw/qgis_map/Week09_Villages.gpkg|layername=villages" providerKey="ogr" checked="Qt::Checked"/>
+        <layer-tree-layer id="persons_master_20261201" name="persons_master" source="/Users/kristine/Desktop/anth3323 m2 hw/qgis_map/Week09_Villages.gpkg|layername=persons_master" providerKey="ogr" checked="Qt::Checked"/>
+        <layer-tree-layer id="events_long_20261201" name="events_long" source="/Users/kristine/Desktop/anth3323 m2 hw/qgis_map/Week09_Villages.gpkg|layername=events_long" providerKey="ogr" checked="Qt::Unchecked"/>
+      </layer-tree-group>
+  </layer-tree-canvas>
+  <projectlayers>
+    <maplayer type="vector" geometry="Point" name="villages" id="villages_20261201">
+      <layername>villages</layername>
+      <datasource>/Users/kristine/Desktop/anth3323 m2 hw/qgis_map/Week09_Villages.gpkg|layername=villages</datasource>
+      <provider>ogr</provider>
+      <wkbType>Point</wkbType>
+      <srs>
+        <spatialrefsys>
+          <wkt>GEOGCS["WGS 84",DATUM["WGS_1984",SPHEROID["WGS 84",6378137,298.257223563,AUTHORITY["EPSG","7030"]],AUTHORITY["EPSG","6326"]],PRIMEM["Greenwich",0,AUTHORITY["EPSG","8901"]],UNIT["degree",0.0174532925199433,AUTHORITY["EPSG","9122"]],AUTHORITY["EPSG","4326"]]</wkt>
+          <proj4>+proj=longlat +datum=WGS84 +no_defs</proj4>
+          <srsid>3452</srsid>
+          <srid>4326</srid>
+          <authid>EPSG:4326</authid>
+          <description>WGS 84</description>
+          <projectionacronym>longlat</projectionacronym>
+          <ellipsoidacronym>WGS84</ellipsoidacronym>
+        </spatialrefsys>
+      </srs>
+      <layerGeometryType>0</layerGeometryType>
+      <mapTip enabled="1">&lt;div style="width:330px;padding:8px;font-family:sans-serif;line-height:1.5;"&gt;
+  &lt;h3&gt;[% "village" %]&lt;/h3&gt;
+  &lt;div&gt;Village ID: [% "village" %]&lt;/div&gt;&lt;hr&gt;
+  &lt;b&gt;Voyant — Top Keywords&lt;/b&gt;
+  &lt;div style="white-space:pre-line"&gt;[% "top_terms" %]&lt;/div&gt;
+  &lt;b&gt;Voyant — Collocates&lt;/b&gt;
+  &lt;div style="white-space:pre-line"&gt;[% "collocates" %]&lt;/div&gt;
+&lt;/div&gt;</mapTip>
+      <displayfield>village</displayfield>
+    </maplayer>
+    <maplayer type="vector" geometry="Point" name="persons_master" id="persons_master_20261201">
+      <layername>persons_master</layername>
+      <datasource>/Users/kristine/Desktop/anth3323 m2 hw/qgis_map/Week09_Villages.gpkg|layername=persons_master</datasource>
+      <provider>ogr</provider>
+      <wkbType>Point</wkbType>
+      <srs>
+        <spatialrefsys>
+          <wkt>GEOGCS["WGS 84",DATUM["WGS_1984",SPHEROID["WGS 84",6378137,298.257223563,AUTHORITY["EPSG","7030"]],AUTHORITY["EPSG","6326"]],PRIMEM["Greenwich",0,AUTHORITY["EPSG","8901"]],UNIT["degree",0.0174532925199433,AUTHORITY["EPSG","9122"]],AUTHORITY["EPSG","4326"]]</wkt>
+          <proj4>+proj=longlat +datum=WGS84 +no_defs</proj4>
+          <srsid>3452</srsid>
+          <srid>4326</srid>
+          <authid>EPSG:4326</authid>
+          <description>WGS 84</description>
+          <projectionacronym>longlat</projectionacronym>
+          <ellipsoidacronym>WGS84</ellipsoidacronym>
+        </spatialrefsys>
+      </srs>
+      <layerGeometryType>0</layerGeometryType>
+      <mapTip enabled="1">&lt;div style="width:330px;padding:8px;font-family:sans-serif;line-height:1.5;"&gt;
+  &lt;h3&gt;[% "village" %]&lt;/h3&gt;
+  &lt;div&gt;Village ID: [% "village" %]&lt;/div&gt;&lt;hr&gt;
+  &lt;b&gt;Voyant — Top Keywords&lt;/b&gt;
+  &lt;div style="white-space:pre-line"&gt;[% "top_terms" %]&lt;/div&gt;
+  &lt;b&gt;Voyant — Collocates&lt;/b&gt;
+  &lt;div style="white-space:pre-line"&gt;[% "collocates" %]&lt;/div&gt;
+&lt;/div&gt;</mapTip>
+      <displayfield>person</displayfield>
+    </maplayer>
+    <maplayer type="vector" geometry="None" name="events_long" id="events_long_20261201">
+      <layername>events_long</layername>
+      <datasource>/Users/kristine/Desktop/anth3323 m2 hw/qgis_map/Week09_Villages.gpkg|layername=events_long</datasource>
+      <provider>ogr</provider>
+      <wkbType>None</wkbType>
+      <srs>
+        <spatialrefsys>
+          <wkt>GEOGCS["WGS 84",DATUM["WGS_1984",SPHEROID["WGS 84",6378137,298.257223563,AUTHORITY["EPSG","7030"]],AUTHORITY["EPSG","6326"]],PRIMEM["Greenwich",0,AUTHORITY["EPSG","8901"]],UNIT["degree",0.0174532925199433,AUTHORITY["EPSG","9122"]],AUTHORITY["EPSG","4326"]]</wkt>
+          <proj4>+proj=longlat +datum=WGS84 +no_defs</proj4>
+          <srsid>3452</srsid>
+          <srid>4326</srid>
+          <authid>EPSG:4326</authid>
+          <description>WGS 84</description>
+          <projectionacronym>longlat</projectionacronym>
+          <ellipsoidacronym>WGS84</ellipsoidacronym>
+        </spatialrefsys>
+      </srs>
+      <layerGeometryType>2</layerGeometryType>
+      <mapTip enabled="1">&lt;div style="width:330px;padding:8px;font-family:sans-serif;line-height:1.5;"&gt;
+  &lt;h3&gt;[% "village" %]&lt;/h3&gt;
+  &lt;div&gt;Village ID: [% "village" %]&lt;/div&gt;&lt;hr&gt;
+  &lt;b&gt;Voyant — Top Keywords&lt;/b&gt;
+  &lt;div style="white-space:pre-line"&gt;[% "top_terms" %]&lt;/div&gt;
+  &lt;b&gt;Voyant — Collocates&lt;/b&gt;
+  &lt;div style="white-space:pre-line"&gt;[% "collocates" %]&lt;/div&gt;
+&lt;/div&gt;</mapTip>
+      <displayfield>event_type</displayfield>
+    </maplayer>
+  </projectlayers>
+  <relations>
+    <relation type="OneToMany" name="persons_to_events" id="rel_persons_events">
+      <referencedLayer>persons_master_20261201</referencedLayer>
+      <referencingLayer>events_long_20261201</referencingLayer>
+      <fieldRef>
+        <fieldrefName>record_id</fieldrefName>
+        <fieldRef referencedField="record_id" referencingField="record_id"/>
+      </fieldRef>
+    </relation>
+    <relation type="OneToMany" name="villages_to_persons" id="rel_villages_persons">
+      <referencedLayer>villages_20261201</referencedLayer>
+      <referencingLayer>persons_master_20261201</referencingLayer>
+      <fieldRef>
+        <fieldrefName>village</fieldrefName>
+        <fieldRef referencedField="village" referencingField="village"/>
+      </fieldRef>
+    </relation>
+  </relations>
+  <actions>
+    <action name="Open VOSviewer Network" id="act_vos" type="Open URL" description="Open VOSviewer Network" enabled="1">
+      <actionScope>Feature</actionScope>
+      <actionScope>Canvas</actionScope>
+      <ActionText>[% &quot;vos_url&quot; %]</ActionText>  <!-- already escaped -->
+      <layer>villages_20261201</layer>
+    </action>
+  </actions>
+</qgis>
