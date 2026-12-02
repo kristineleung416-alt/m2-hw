@@ -290,6 +290,9 @@
   }
 
   function initMap(){
+    // 公開版（GitHub Pages）沒有 WorkBuddy 金鑰代理，佔位符未被替換 → 用免金鑰示意圖
+    const sh=(window._TMapSecurityConfig&&window._TMapSecurityConfig.serviceHost)||'';
+    if(sh.indexOf('__WB_')!==-1){ renderFallbackMap(); return; }
     if(!HAS_MAP){ renderFallbackMap(); return; }
     try{
       const bounds=new TMap.LatLngBounds(new TMap.LatLng(22.2620,113.9280),new TMap.LatLng(22.2830,113.9480));
