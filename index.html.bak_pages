@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>東涌村落鄉人誌 · ANTH3323 Module 2</title>
+<style>
+  :root{
+    --paper:#F8ECDC; --paper2:#FDF6EA; --ink:#4A3B2E; --muted:#9A8269;
+    --green:#7A6349; --green2:#F8BED7; --line:#B994AC; --line2:#D9C3D0;
+    --red:#9B6A8C; --wood:#8D755E;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;height:100%;font-family:"Noto Sans TC",STKaiti,KaiTi,"PingFang TC",sans-serif;color:var(--ink);background:var(--paper);}
+  #app{display:flex;flex-direction:column;height:100vh;}
+  header{background:var(--green);color:#F8ECDC;padding:9px 16px 0;display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px double #B994AC;z-index:100;}
+  header h1{font-size:17px;margin:0 0 7px;letter-spacing:1px;font-weight:500;}
+  header .sub{font-size:11px;opacity:.85;}
+  .tabs{display:flex;gap:4px;}
+  .tabbtn{background:transparent;color:#F8ECDC;border:1px solid #B994AC;border-bottom:none;padding:7px 16px;font-size:13px;cursor:pointer;border-radius:5px 5px 0 0;}
+  .tabbtn.on{background:var(--paper);color:var(--green);font-weight:500;border-color:#B994AC;}
+  .page{display:none;flex:1;min-height:0;}
+  .page.on{display:flex;}
+
+  /* 地圖頁 */
+  #mapPage{position:relative;}
+  #left{width:275px;background:var(--paper2);border-right:2px solid var(--line);overflow:auto;padding:12px;flex:none;}
+  #left h2{font-size:14px;margin:0 0 4px;color:var(--green);font-weight:500;}
+  .hint{font-size:11px;color:var(--muted);margin:0 0 10px;}
+  .themeRow{border:1px dashed var(--line);background:var(--green2);padding:8px 10px;margin:6px 0;border-radius:4px;cursor:pointer;font-size:12px;display:flex;justify-content:space-between;}
+  .themeRow:hover{background:#F4D3E2;}
+  .themeRow b{color:var(--green);font-weight:500;}
+  .themeRow .n{color:var(--muted);}
+  .backLink{font-size:12px;color:var(--red);cursor:pointer;margin-bottom:8px;display:inline-block;}
+  .personRow{border-bottom:1px dashed var(--line2);padding:8px 0;display:flex;gap:9px;cursor:pointer;align-items:flex-start;}
+  .personRow:hover{background:#FDF6EA;}
+  .personRow .txt{font-size:11px;line-height:1.5;flex:1;}
+  .personRow .txt b{font-size:12px;color:var(--green);font-weight:500;}
+  .personRow .go{color:var(--red);font-size:11px;}
+  #map-wrap{flex:1;position:relative;min-width:0;}
+  #map{width:100%;height:100%;}
+  #mapnote{position:absolute;bottom:10px;left:10px;background:rgba(248,236,220,.94);border:1px solid var(--line);padding:6px 9px;font-size:11px;z-index:100;border-radius:3px;}
+  #mapnav{position:absolute;top:10px;right:10px;z-index:100;display:flex;gap:6px;}
+  #mapnav button{background:var(--paper2);border:1px solid var(--line);padding:5px 10px;font-size:12px;cursor:pointer;border-radius:3px;}
+
+  /* 通用 modal */
+  .modal{position:fixed;inset:0;background:rgba(74,59,46,.55);z-index:9000;display:none;align-items:center;justify-content:center;padding:20px;}
+  .modal.show{display:flex;}
+  .sheet{background:var(--paper2);border:3px double var(--wood);border-radius:8px;width:min(520px,96vw);max-height:88vh;overflow:auto;box-shadow:0 10px 40px rgba(0,0,0,.3);}
+  .sheet .sh{padding:12px 16px;background:var(--green);color:var(--paper2);display:flex;justify-content:space-between;align-items:center;font-size:16px;}
+  .sheet .sh button{background:var(--paper2);color:var(--green);border:none;padding:3px 9px;cursor:pointer;border-radius:3px;font-size:12px;}
+  .sheet .sb{padding:16px;font-size:13px;line-height:1.75;}
+  .sheet h3{font-size:13px;color:var(--red);margin:14px 0 5px;font-weight:500;border-bottom:1px dashed var(--line2);padding-bottom:3px;}
+  .sheet p{margin:6px 0;}
+  .kwCloud span{display:inline-block;margin:3px;border:1px solid var(--line);background:var(--green2);padding:3px 8px;border-radius:4px;cursor:pointer;}
+  .quoteBox{background:#FDF6EA;border-left:4px solid var(--red);padding:9px 12px;margin:8px 0;font-size:13px;}
+  .quoteBy{font-size:11px;color:var(--muted);margin-top:4px;}
+  .tagpill{display:inline-block;background:var(--green2);border:1px solid var(--line);padding:1px 7px;border-radius:9px;font-size:11px;margin:2px;}
+  .vlink{display:inline-block;margin-top:10px;background:var(--green);color:#fff;padding:8px 14px;text-decoration:none;border-radius:4px;font-size:12px;}
+
+  /* VOSviewer 頁 */
+  #vosPage{overflow:auto;background:var(--paper);padding:18px;}
+  .vosWrap{max-width:1180px;margin:0 auto;}
+  .vosGrid{display:grid;grid-template-columns:1.25fr .9fr;gap:18px;align-items:start;}
+  @media(max-width:950px){.vosGrid{grid-template-columns:1fr;}}
+  .vosCover{background:var(--paper2);border:3px double var(--wood);border-radius:8px;padding:28px;text-align:center;}
+  .vosCover h2{font-size:19px;color:var(--green);margin:0 0 8px;font-weight:500;}
+  .vosCover p{font-size:13px;line-height:1.8;color:var(--muted);margin:6px 0;}
+  .bigBtn{background:var(--green);color:#fff;border:none;padding:11px 26px;font-size:14px;cursor:pointer;border-radius:5px;margin-top:14px;}
+  #vosFrame{width:100%;height:620px;border:2px solid var(--line);border-radius:6px;background:#fff;display:none;}
+  .vosNote{font-size:11px;color:var(--muted);margin-top:8px;line-height:1.6;}
+  .concl{background:var(--paper2);border:2px dashed var(--line);border-radius:8px;padding:16px;}
+  .concl h2{font-size:15px;color:var(--red);margin:0 0 10px;font-weight:500;}
+  .conclItem{padding:9px 0;border-bottom:1px dashed var(--line2);font-size:12px;line-height:1.7;}
+  .conclItem b{color:var(--green);font-weight:500;}
+
+  /* 資料庫頁 */
+  #dbPage{overflow:auto;background:var(--paper);padding:18px;}
+  .dbWrap{max-width:1100px;margin:0 auto;background:var(--paper2);border:3px double var(--wood);border-radius:8px;padding:20px;}
+  .dbWrap h2{font-size:18px;color:var(--green);margin:0 0 4px;font-weight:500;}
+  .dbWrap .lead{font-size:12px;color:var(--muted);margin-bottom:16px;}
+  .themeCheck{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin:12px 0;}
+  .themeCheck label{border:1px dashed var(--line);background:var(--green2);padding:8px 10px;font-size:12px;border-radius:4px;cursor:pointer;display:flex;gap:7px;align-items:center;}
+  .dbSec{margin-top:18px;border-top:2px solid var(--line);padding-top:12px;}
+  .dbSec h3{font-size:14px;color:var(--red);margin:0 0 8px;font-weight:500;}
+  .dbGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;}
+  .dbCard{border:1px solid var(--line);background:var(--green2);padding:10px;border-radius:4px;cursor:pointer;font-size:12px;}
+  .dbCard b{color:var(--green);font-weight:500;}
+  .bigCloud{display:flex;flex-wrap:wrap;gap:7px;align-items:baseline;padding:8px 0;}
+  .bigCloud span{cursor:pointer;border:1px solid var(--line);background:var(--green2);padding:3px 9px;border-radius:4px;}
+  table.dbTable{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px;}
+  table.dbTable th{background:var(--line);color:var(--ink);text-align:left;padding:6px 8px;font-weight:500;}
+  table.dbTable td{padding:6px 8px;border-bottom:1px dashed var(--line2);}
+
+  /* 進站彈窗 */
+  #intro .sheet{width:min(560px,94vw);}
+  .introTitle{font-size:22px;color:var(--green);margin:0 0 2px;font-weight:500;}
+  .introSub{font-size:12px;color:var(--muted);margin-bottom:14px;}
+  .introRow{font-size:13px;line-height:1.8;margin:7px 0;}
+  .introRow b{color:var(--red);font-weight:500;}
+</style>
+<script type="text/javascript">
+  window._TMapSecurityConfig = {
+    serviceHost: 'http://127.0.0.1:__WB_HTTP_PORT__/_TMapService/_wbt/__WB_TMAP_SECRET__',
+  };
+</script>
+<script src="https://map.qq.com/api/gljs?v=1.exp"></script>
+<script src="data.js"></script>
+</head>
+<body>
+
+<div id="app">
+  <header>
+    <div>
+      <h1>東涌村落鄉人誌 <span style="font-size:11px;opacity:.8;">ANTH3323 · Module 2</span></h1>
+      <span class="sub">五村口述歷史 · 村落層級近似位置</span>
+    </div>
+    <div class="tabs">
+      <button class="tabbtn on" data-tab="map">地圖</button>
+      <button class="tabbtn" data-tab="vos">VOSviewer</button>
+      <button class="tabbtn" data-tab="db">資料庫</button>
+    </div>
+  </header>
+
+  <div class="page on" id="mapPage">
+    <aside id="left">
+      <h2 id="leftTitle">依主題瀏覽</h2>
+      <p class="hint" id="leftHint">點一個主題，查看相關人物</p>
+      <div id="leftContent"></div>
+    </aside>
+    <div id="map-wrap">
+      <div id="map"></div>
+      <div id="mapnav"><button id="homeBtn">⌂ 主頁</button></div>
+      <div id="mapnote">村落層級近似座標（LOW）· 非住家座標 · 底圖：騰訊地圖</div>
+    </div>
+  </div>
+
+  <div class="page" id="vosPage">
+    <div class="vosWrap">
+      <div class="vosGrid">
+        <div>
+          <div class="vosCover" id="vosCover">
+            <svg width="96" height="70" role="img" aria-label="詞語_network 手繪示意" style="margin-bottom:8px;">
+              <circle cx="22" cy="18" r="10" fill="#9B6A8C"/><circle cx="70" cy="14" r="8" fill="#8D755E"/>
+              <circle cx="46" cy="48" r="12" fill="#E8A8C6"/><circle cx="82" cy="46" r="7" fill="#B994AC"/>
+              <path d="M31 20 L62 16 M26 27 L40 40 M66 21 L52 41 M56 52 L75 48" stroke="#8D755E" stroke-width="2"/>
+            </svg>
+            <h2>五村詞語關係探索</h2>
+            <p>這些圓點是田野筆記裡反復出現的詞。常常一起被提到的詞，會被連在一起；連得越近，關係越強。</p>
+            <p>這是全五村資料合起來的結果——你可以先讀右邊我們從圖中整理出的發現，再決定要不要親自進去滑動探索。</p>
+            <button class="bigBtn" id="vosEnter">進入詞語網絡 ↗</button>
+            <div class="vosNote">會在新分頁開啟 VOSviewer Online；圖可拖曳、縮放、點詞看關係。</div>
+          </div>
+          <iframe id="vosFrame" title="VOSviewer Online 五村詞語_network" style="display:none;"></iframe>
+        </div>
+        <div class="concl">
+          <h2>從這張圖，我們看到</h2>
+          <div class="conclItem"><b>① 生活背景與就業流動</b>　「東涌」是五村合計出現最多的詞（83 次），其次為「神位」（79）與「兒子」（76）。「東涌」與「香港」（38 次）、「工作」（35 次）、「居住」（35 次）連成一組，反映受訪者的生活半徑緊扣東涌與香港：多位受訪者曾在海關、油麻地小輪、餐館工作，退休後仍留居村內，來往兩地是日常的一部分。</div>
+          <div class="conclItem"><b>② 家內信仰與民間神靈</b>　「神位」共出現 79 次，其中黃家圍一村就佔 38 次，是五村之冠。「神位」與「家中」（22 次）、「祖先神位」（12 次）、「香燭」（11 次）相連，顯示祭祀空间主要在家居之內。黃家圍的原文更描述神位「面向東涌道」、村口木箱內插殘香；上嶺皮則由長子家中安放祖先神位，其他弟弟到長子家拜祭——同樣是家內祭祀，卻各有空間安排。</div>
+          <div class="conclItem"><b>③ 家族继承與分家</b>　「兒子」（76 次）是全圖核心節點，與「過繼」（24 次）、「分家」（37 次）、「財產」（12 次）、「兄弟」（18 次）紧密相連。莫家村的「分家」出現 22 次，為五村最多，並與「村長」「房屋」「財產」共現；上嶺皮則詳細記錄過繼的規則——過繼的兒子承受養父財產、改從養父姓氏，對親生父親反而分不到或少分。可見財產與姓氏的延續，是反覆出現的課題。</div>
+          <div class="conclItem"><b>④ 侯王廟與公共祭祀</b>　「侯王廟」出現 36 次，與「拜祭」（27 次）、「木箱」（12 次）、「村口」（15 次）、「大王爺」（28 次）連成一組。下嶺皮的語料中，「侯王*」與「木箱」共現達 10 次，村口木箱設有侯王神位，相傳是侯王的「兵」；大王爺則被視為「鎮守村」的神。這組關係顯示侯王信仰不只在廟內，也延伸到村口、木箱等公共空間，是村落共同的宗教生活。</div>
+          <div class="conclItem"><b>⑤ 村務、政府與土地</b>　「村長」（33 次）、「政府」（18 次）、「土地」（12 次）形成一組，莫家村佔其中「村長」20 次。莫家村村長總管祭祖、炮會、侯王誕、婚喪嫁娶，並負責修路、修橋、修街燈等公益事務；石榴埔則出現居民向政府申請恢復東涌航線、領取老人津貼的紀錄。搬遷、土地與基層治理構成受訪者共同的集體經驗。</div>
+          <div class="conclItem"><b>⑥ 跨村共性與地方差異</b>　上述六組詞在五村都出現，說明五村共享一套宗教與宗族的語言，但側重各有不同：黃家圍偏重神位與風水（神位 38 次），莫家村偏重分家與村務（分家 22、村長 20），下嶺皮偏重大王爺與原居民身份（大王爺 19、原居民 7），石榴埔語料較短但可見遷移與政府互動，上嶺皮則在過繼與家中祭祀著墨較多。網絡圖把這些「共通主題」與「村落特色」同時呈現出來。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page" id="dbPage">
+    <div class="dbWrap">
+      <h2>東涌五村詞彙資料庫</h2>
+      <p class="lead">勾選主題後按「查看」，即可篩選詞彙。字越大，代表越多紀錄提及；點詞可看相關人物。</p>
+      <div class="themeCheck" id="dbThemes"></div>
+      <button class="bigBtn" id="dbGo" style="margin-top:2px;padding:8px 20px;">查看 →</button>
+
+      <div class="dbSec">
+        <h3>熱門詞標籤</h3>
+        <div class="bigCloud" id="dbCloud"></div>
+      </div>
+      <div class="dbSec">
+        <h3>詞頻與共現</h3>
+        <table class="dbTable"><thead><tr><th>詞</th><th>出現次數</th><th>主要村落</th><th>共現關係</th></tr></thead><tbody id="dbTable"></tbody></table>
+      </div>
+      <div class="dbSec">
+        <h3>按村瀏覽</h3>
+        <div class="dbGrid" id="dbVillages"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 村落檔案 -->
+<div class="modal" id="villageModal">
+  <div class="sheet">
+    <div class="sh"><span id="vTitle">村落</span><button id="vClose">✕ 關閉</button></div>
+    <div class="sb" id="vBody"></div>
+  </div>
+</div>
+
+<!-- 人物紀錄 -->
+<div class="modal" id="personModal">
+  <div class="sheet">
+    <div class="sh"><span id="pTitle">人物紀錄</span><button id="pClose">✕ 關閉</button></div>
+    <div class="sb" id="pBody"></div>
+  </div>
+</div>
+
+<!-- 進站彈窗 -->
+<div class="modal show" id="intro">
+  <div class="sheet">
+    <div class="sb">
+      <div class="introTitle">關於這張地圖</div>
+      <div class="introSub">About this map</div>
+      <div class="introRow"><b>這是什麼</b>　東涌五村田野筆記整理成的互動鄉人誌，把受訪者的口述放回到村落位置上。點村民看村落檔案，點主題看人物故事。</div>
+      <div class="introRow"><b>資料來源</b>　D02 上嶺皮、D03 下嶺皮、D04 黃家圍、D06 石榴埔、D08 莫家村，共五份田野筆記。</div>
+      <div class="introRow"><b>座標說明</b>　所有位置只到村落層級，是近似位置（LOW），不是住家座標。</div>
+      <div class="introRow"><b>怎麼用</b>　地圖頁點村民／選主題；上方另有 VOSviewer 詞語網絡與詞彙資料庫兩頁。</div>
+      <button class="bigBtn" id="introGo" style="width:100%;">開始探索 →</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  const VILLAGE_COLORS={'下嶺皮村':'#D98CAE','上嶺皮村':'#6F5C48','石榴埔村':'#B994AC','莫家村':'#8D755E','黃家圍':'#E8A8C6'};
+  const VOS_URL=(DATA.villages[0]&&DATA.villages[0].vos_url)||'https://app.vosviewer.com/';
+  const peo=DATA.people, vils=DATA.villages;
+  const themes=Object.entries(DATA.eventCounts).sort((a,b)=>b[1]-a[1]).map(([k,n])=>({k,n}));
+  let map=null, HAS_MAP=(typeof TMap!=='undefined'&&!!TMap.Map);
+
+  function villagerSVG(color){
+    const svg='<svg xmlns="http://www.w3.org/2000/svg" width="56" height="74" viewBox="0 0 26 34">'+
+      '<path d="M3 11 Q13 1 23 11 L20 13 Q13 6 6 13 Z" fill="#B994AC" stroke="#8D755E" stroke-width="1.2"/>'+
+      '<circle cx="13" cy="15" r="4.5" fill="#F8ECDC" stroke="#8D755E" stroke-width="1.2"/>'+
+      '<circle cx="11" cy="14.5" r="0.8" fill="#4A3B2E"/><circle cx="15" cy="14.5" r="0.8" fill="#4A3B2E"/>'+
+      '<path d="M7 21 Q13 18 19 21 L20 30 Q13 32 6 30 Z" fill="'+color+'" stroke="#8D755E" stroke-width="1.2"/>'+
+      '<path d="M6 23 L2 28 M20 23 L24 28" stroke="#8D755E" stroke-width="1.8" stroke-linecap="round"/></svg>';
+    return 'data:image/svg+xml,'+encodeURIComponent(svg);
+  }
+  function avatarSVG(seed){
+    const cols=['#D98CAE','#6F5C48','#B994AC','#8D755E','#E8A8C6'];
+    const c=cols[seed%cols.length];
+    const svg='<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40">'+
+      '<circle cx="20" cy="20" r="19" fill="#F8ECDC" stroke="#8D755E" stroke-width="1"/>'+
+      '<path d="M7 34 Q20 24 33 34" fill="'+c+'" opacity=".8"/>'+
+      '<circle cx="20" cy="17" r="8" fill="#F8ECDC" stroke="#8D755E" stroke-width="1"/>'+
+      '<path d="M12 13 Q20 6 28 13" fill="none" stroke="#8D755E" stroke-width="2"/>'+
+      '<circle cx="17" cy="17" r="1" fill="#4A3B2E"/><circle cx="23" cy="17" r="1" fill="#4A3B2E"/></svg>';
+    return '<img src="data:image/svg+xml,'+encodeURIComponent(svg)+'" width="40" height="40" alt="">';
+  }
+
+  function initMap(){
+    if(!HAS_MAP) return;
+    try{
+      const bounds=new TMap.LatLngBounds(new TMap.LatLng(22.2620,113.9280),new TMap.LatLng(22.2830,113.9480));
+      map=new TMap.Map('map',{zoom:15,center:new TMap.LatLng(22.2735,113.9380),minZoom:13,maxZoom:17});
+      try{map.setBoundary(bounds);}catch(e){}
+      const valid=vils.filter(v=>v.lat&&v.lng);
+      const styles={},circles={};
+      Object.entries(VILLAGE_COLORS).forEach(([v,c])=>{
+        styles[v]=new TMap.MarkerStyle({width:56,height:74,anchor:{x:28,y:74},src:villagerSVG(c)});
+        circles[v]=new TMap.CircleStyle({color:c,radius:14,borderWidth:3,borderColor:'#F8ECDC'});
+      });
+      let useMarker=true;
+      let markers=null,circ=null;
+      try{
+        markers=new TMap.MultiMarker({map,styles,geometries:valid.map((v,i)=>({
+          id:'v'+i,styleId:v.name in VILLAGE_COLORS?v.name:'村落不詳',position:new TMap.LatLng(v.lat,v.lng)
+        }))});
+      }catch(e){ useMarker=false; }
+      if(!useMarker){
+        circ=new TMap.MultiCircle({map,styles:circles,geometries:valid.map((v,i)=>({
+          id:'c'+i,styleId:v.name in VILLAGE_COLORS?v.name:'村落不詳',center:new TMap.LatLng(v.lat,v.lng)
+        }))});
+      }
+      const labelStyles={def:new TMap.LabelStyle({color:'#4A3B2E',size:12,offset:{x:0,y:-78}})};
+      new TMap.MultiLabel({map,styles:labelStyles,geometries:valid.map((v,i)=>({
+        id:'l'+i,styleId:'def',position:new TMap.LatLng(v.lat,v.lng),content:v.name+' ('+v.count+')'
+      }))});
+      const clickHandler=e=>{
+        const idx=parseInt(e.geometry.id.slice(1));
+        const v=valid[idx];
+        if(v){ showVillage(v); try{map.panTo(new TMap.LatLng(v.lat,v.lng));}catch(err){} }
+      };
+      if(markers) markers.on('click',clickHandler);
+      if(circ) circ.on('click',clickHandler);
+    }catch(e){ console.warn('Map init failed:',e.message); map=null; }
+  }
+
+  function showVillage(v){
+    document.getElementById('vTitle').textContent=v.name;
+    const kws=(v.keywords||[]).slice(0,8);
+    const max=kws.length?kws[0].n:1;
+    const cloud=kws.map(k=>{
+      const size=12+Math.round((k.n/max)*16);
+      return '<span data-w="'+k.w+'" style="font-size:'+size+'px;">'+k.w+' <small style="font-size:10px;">'+k.n+'</small></span>';
+    }).join('');
+    const html=
+      '<h3>村落檔案</h3>'+
+      '<p><b>'+v.name+'</b>　'+v.note+'</p>'+
+      '<p style="color:var(--muted);font-size:12px;">受訪者 '+v.count+' 位 · 座標 '+v.lat.toFixed(4)+', '+v.lng.toFixed(4)+'（'+v.conf+'）</p>'+
+      '<h3>關鍵詞（字越大＝被提及越多）</h3>'+
+      '<div class="kwCloud">'+cloud+'</div>'+
+      '<h3>這條村的一句話</h3>'+
+      '<div class="quoteBox">「'+v.quote+'」<div class="quoteBy">— '+v.name+' 田野筆記</div></div>'+
+      '<h3>更多資料</h3>'+
+      '<p style="font-size:12px;">共現關係：'+(v.collocates||'—').replace(/\n/g,'；')+'</p>'+
+      '<a class="vlink" href="'+v.vos_url+'" target="_blank">進入詞語網絡（可滑動） ↗</a>';
+    document.getElementById('vBody').innerHTML=html;
+    document.getElementById('villageModal').classList.add('show');
+    document.getElementById('vBody').querySelectorAll('.kwCloud span').forEach(el=>{
+      el.onclick=()=>{ showKeyword(el.dataset.w); };
+    });
+  }
+
+  function showKeyword(word){
+    const hits=peo.filter(p=>(p.keywords+' '+p.belief+' '+p.work+' '+p.family).includes(word));
+    const list=hits.slice(0,6).map(p=>'<div style="border-bottom:1px dashed var(--line2);padding:5px 0;font-size:12px;"><b>'+p.name+'</b> · '+p.village+'　'+p.keywords+'</div>').join('');
+    document.getElementById('vTitle').textContent='詞：'+word;
+    document.getElementById('vBody').innerHTML='<h3>提到「'+word+'」的人物</h3><p style="color:var(--muted);font-size:12px;">共 '+hits.length+' 筆紀錄</p>'+(list||'<p>沒有找到紀錄</p>');
+  }
+
+  function showPerson(p){
+    document.getElementById('pTitle').textContent=p.name+' · '+p.village;
+    const html=
+      '<div style="font-size:11px;color:var(--muted);">Record by '+p.source+'</div>'+
+      '<h3>他的故事</h3><p style="line-height:1.9;font-size:13px;">'+(p.narrative||p.keywords||'—')+'</p>'+
+      '<h3>Location details</h3><p>Latitude '+(p.lat||'—')+' · Longitude '+(p.lng||'—')+'<br><span style="color:var(--muted);font-size:11px;">村落層級近似，非住家座標</span></p>'+
+      '<h3>Tagged with</h3><p>'+p.events.map(e=>'<span class="tagpill">'+e+'</span>').join('')+'</p>'+
+      '<h3>來源</h3><p>'+p.source+' · p'+p.page+' · '+p.interview+'</p>';
+    document.getElementById('pBody').innerHTML=html;
+    document.getElementById('personModal').classList.add('show');
+  }
+
+  function renderThemes(){
+    const box=document.getElementById('leftContent');
+    document.getElementById('leftTitle').textContent='依主題瀏覽';
+    document.getElementById('leftHint').textContent='① 點主題 → ② 選村 → ③ 看人物';
+    box.innerHTML=themes.map(t=>'<div class="themeRow" data-k="'+t.k+'"><b>'+t.k+'</b><span class="n">'+t.n+' 人</span></div>').join('');
+    box.querySelectorAll('.themeRow').forEach(el=>el.onclick=()=>renderThemeVillages(el.dataset.k));
+  }
+  function renderThemeVillages(k){
+    const list=peo.filter(p=>p.events.includes(k));
+    const byV={};
+    list.forEach(p=>{ (byV[p.village]=byV[p.village]||[]).push(p); });
+    const box=document.getElementById('leftContent');
+    document.getElementById('leftTitle').textContent=k;
+    document.getElementById('leftHint').textContent='① 主題　② 選村（'+Object.keys(byV).length+' 村）';
+    box.innerHTML='<div class="backLink" id="backTheme">← 回主題清單</div>'+
+      Object.entries(byV).sort((a,b)=>b[1].length-a[1].length).map(([v,ps])=>
+        '<div class="themeRow" data-v="'+v+'"><b>'+v+'</b><span class="n">'+ps.length+' 人</span></div>'
+      ).join('');
+    document.getElementById('backTheme').onclick=renderThemes;
+    box.querySelectorAll('[data-v]').forEach(el=>el.onclick=()=>renderPeople(k,el.dataset.v));
+  }
+  function renderPeople(k,v){
+    const list=peo.filter(p=>p.events.includes(k)&&p.village===v);
+    const box=document.getElementById('leftContent');
+    document.getElementById('leftTitle').textContent=v;
+    document.getElementById('leftHint').textContent=k+' · '+list.length+' 位人物';
+    box.innerHTML='<div class="backLink" id="backVillage">← 回村落清單（'+k+'）</div>'+list.map((p,i)=>
+      '<div class="personRow" data-id="'+p.id+'">'+avatarSVG(i)+'<div class="txt"><b>'+p.name+'</b>'+(p.age?' · '+p.age+'歲':'')+'<br>'+(p.narrative||p.keywords||'').slice(0,52)+'…<br><span class="go">查看完整紀錄 →</span></div></div>'
+    ).join('');
+    document.getElementById('backVillage').onclick=()=>renderThemeVillages(k);
+    box.querySelectorAll('.personRow').forEach(el=>el.onclick=()=>{
+      const p=peo.find(x=>x.id===el.dataset.id); if(p) showPerson(p);
+    });
+  }
+
+  function renderDB(){
+    const cb=document.getElementById('dbThemes');
+    cb.innerHTML=themes.map(t=>'<label><input type="checkbox" value="'+t.k+'"> '+t.k+' ('+t.n+')</label>').join('');
+    const all=vils.flatMap(v=>(v.keywords||[]).map(k=>({w:k.w,n:k.n,v:v.name})));
+    const map=new Map();
+    all.forEach(x=>map.set(x.w,(map.get(x.w)||0)+x.n));
+    const top=[...map.entries()].sort((a,b)=>b[1]-a[1]).slice(0,28);
+    function paint(filter){
+      const cloud=document.getElementById('dbCloud');
+      const max=top.length?top[0][1]:1;
+      cloud.innerHTML=top.filter(([w])=>!filter||filter.some(t=>{
+        const p=peo.find(x=>(x.keywords+' '+x.belief).includes(w)); return p&&p.events.includes(t);
+      })).map(([w,n])=>{
+        const size=12+Math.round((n/max)*22);
+        return '<span data-w="'+w+'" style="font-size:'+size+'px;">'+w+' <small style="font-size:10px;">'+n+'</small></span>';
+      }).join('');
+      cloud.querySelectorAll('span').forEach(el=>el.onclick=()=>{
+        const hits=peo.filter(p=>(p.keywords+' '+p.belief).includes(el.dataset.w));
+        document.getElementById('pTitle').textContent='詞：'+el.dataset.w;
+        document.getElementById('pBody').innerHTML='<h3>提到「'+el.dataset.w+'」的人物</h3>'+
+          (hits.slice(0,10).map(p=>'<div style="border-bottom:1px dashed var(--line2);padding:5px 0;font-size:12px;"><b>'+p.name+'</b> · '+p.village+'</div>').join('')||'<p>無紀錄</p>');
+        document.getElementById('personModal').classList.add('show');
+      });
+    }
+    document.getElementById('dbGo').onclick=()=>{
+      const sel=[...cb.querySelectorAll('input:checked')].map(x=>x.value);
+      paint(sel.length?sel:null);
+    };
+    paint(null);
+    const rows=vils.flatMap(v=>(v.keywords||[]).slice(0,3).map(k=>[k.w,k.n,v.name,(v.collocates||'').split('\n')[0]]));
+    document.getElementById('dbTable').innerHTML=rows.map(r=>'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td></tr>').join('');
+    document.getElementById('dbVillages').innerHTML=vils.map(v=>'<div class="dbCard" data-v="'+v.name+'"><b>'+v.name+'</b><br>'+v.count+' 位受訪者<br>'+(v.top||'').split('\n')[0]+'</div>').join('');
+    document.getElementById('dbVillages').querySelectorAll('.dbCard').forEach(el=>el.onclick=()=>{
+      const v=vils.find(x=>x.name===el.dataset.v); if(v){showVillage(v);document.getElementById('villageModal').classList.add('show');}
+    });
+  }
+
+  // 頁籤
+  document.querySelectorAll('.tabbtn').forEach(btn=>btn.onclick=()=>{
+    document.querySelectorAll('.tabbtn').forEach(b=>b.classList.remove('on'));
+    document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));
+    btn.classList.add('on');
+    document.getElementById(btn.dataset.tab+'Page').classList.add('on');
+  });
+  document.getElementById('introGo').onclick=()=>document.getElementById('intro').classList.remove('show');
+  document.getElementById('vClose').onclick=()=>document.getElementById('villageModal').classList.remove('show');
+  document.getElementById('pClose').onclick=()=>document.getElementById('personModal').classList.remove('show');
+  [['villageModal','vClose'],['personModal','pClose']].forEach(([m,b])=>{
+    document.getElementById(m).addEventListener('click',e=>{if(e.target.id===m)document.getElementById(b).click();});
+  });
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'){document.querySelectorAll('.modal.show').forEach(x=>{if(x.id!=='intro')x.classList.remove('show');});}});
+  document.getElementById('homeBtn').onclick=()=>{renderThemes();if(map){try{map.setZoom(15);map.panTo(new TMap.LatLng(22.2735,113.9380));}catch(e){}}};
+  document.getElementById('vosEnter').onclick=()=>{
+    window.open(VOS_URL,'_blank','noopener');
+  };
+
+  initMap();
+  renderThemes();
+  renderDB();
+})();
+</script>
+</body>
+</html>

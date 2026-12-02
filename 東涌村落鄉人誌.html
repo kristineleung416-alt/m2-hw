@@ -249,8 +249,48 @@
     return '<img src="data:image/svg+xml,'+encodeURIComponent(svg)+'" width="40" height="40" alt="">';
   }
 
+  function renderFallbackMap(){
+    // 無地圖金鑰（如 GitHub Pages）時的後備：以村落經緯度按比例畫出相對位置示意圖
+    const box=document.getElementById('map');
+    box.innerHTML='';
+    box.style.position='relative';
+    box.style.background='linear-gradient(160deg,#F8ECDC 0%,#FDF6EA 55%,#EAD9C4 100%)';
+    box.style.overflow='hidden';
+    const v=vils.filter(p=>p.lat&&p.lng);
+    const lats=v.map(p=>p.lat), lngs=v.map(p=>p.lng);
+    const minLat=Math.min(...lats)-0.0015, maxLat=Math.max(...lats)+0.0015;
+    const minLng=Math.min(...lngs)-0.002, maxLng=Math.max(...lngs)+0.002;
+    const W=box.clientWidth||900, H=box.clientHeight||600;
+    const px=p=>40+(p.lng-minLng)/(maxLng-minLng)*(W-80);
+    const py=p=>H-60-(p.lat-minLat)/(maxLat-minLat)*(H-130);
+    const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    svg.setAttribute('width','100%'); svg.setAttribute('height','100%');
+    svg.setAttribute('style','position:absolute;inset:0;');
+    let inner='';
+    // 手繪感底圖：海岸線、田疇、小路
+    inner+='<defs><pattern id="fieldLines" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(18)">'+
+      '<line x1="0" y1="0" x2="0" y2="26" stroke="#B994AC" stroke-width="0.6" opacity="0.25"/></pattern></defs>';
+    inner+='<rect x="0" y="0" width="100%" height="100%" fill="url(#fieldLines)"/>';
+    inner+='<path d="M0,'+(H-40)+' Q'+(W*0.25)+','+(H-90)+' '+(W*0.5)+','+(H-55)+' T'+W+','+(H-30)+' L'+W+','+H+' L0,'+H+' Z" fill="#B994AC" opacity="0.28"/>';
+    inner+='<path d="M'+(W*0.08)+','+(H*0.22)+' Q'+(W*0.4)+','+(H*0.1)+' '+(W*0.72)+','+(H*0.26)+'" fill="none" stroke="#8D755E" stroke-width="1.4" stroke-dasharray="6 5" opacity="0.5"/>';
+    inner+='<text x="20" y="28" font-size="13" fill="#8D755E" font-family="serif">東涌谷地 · 村落相對位置示意</text>';
+    svg.innerHTML=inner;
+    box.appendChild(svg);
+    // 村民標記（可點擊）
+    v.forEach((p,i)=>{
+      const x=px(p), y=py(p), c=VILLAGE_COLORS[p.name]||'#B994AC';
+      const pin=document.createElement('div');
+      pin.style.cssText='position:absolute;left:'+x+'px;top:'+y+'px;transform:translate(-50%,-100%);cursor:pointer;z-index:5;text-align:center;';
+      pin.innerHTML='<img src="'+villagerSVG(c)+'" width="56" height="74" alt=""><div style="background:#FDF6EA;border:1px solid '+c+';border-radius:3px;padding:2px 6px;font-size:11px;color:#4A3B2E;white-space:nowrap;margin-top:-4px;">'+p.name+' ('+p.count+')</div>';
+      pin.onclick=()=>showVillage(p);
+      box.appendChild(pin);
+    });
+    const note=document.getElementById('mapnote');
+    if(note) note.textContent='村落相對位置示意 · 非精確底圖 · 點村民看資料（公開版無地圖金鑰）';
+  }
+
   function initMap(){
-    if(!HAS_MAP) return;
+    if(!HAS_MAP){ renderFallbackMap(); return; }
     try{
       const bounds=new TMap.LatLngBounds(new TMap.LatLng(22.2620,113.9280),new TMap.LatLng(22.2830,113.9480));
       map=new TMap.Map('map',{zoom:15,center:new TMap.LatLng(22.2735,113.9380),minZoom:13,maxZoom:17});
@@ -285,6 +325,11 @@
       if(markers) markers.on('click',clickHandler);
       if(circ) circ.on('click',clickHandler);
     }catch(e){ console.warn('Map init failed:',e.message); map=null; }
+    // 若 SDK 載入但無有效金鑰，底圖會全白；偵測並退回示意圖
+    try{
+      const canvas=document.querySelector('#map canvas');
+      if(!map || !canvas){ renderFallbackMap(); }
+    }catch(e){ renderFallbackMap(); }
   }
 
   function showVillage(v){
